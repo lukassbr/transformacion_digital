@@ -6,20 +6,27 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    /**
+     * Run the migrations.
+     */
     public function up(): void
     {
-        Schema::create('order_items', function (Blueprint $table) {
+        Schema::create('stock_movements', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('order_id')->constrained()->onDelete('cascade');
             $table->foreignId('product_id')->constrained()->onDelete('cascade');
+            $table->enum('type', ['entrada','salida','ajuste']);
             $table->integer('quantity');
-            $table->decimal('price', 10, 2); // precio al momento de la compra
+            $table->string('reason')->nullable();
+            $table->foreignId('user_id')->nullable()->constrained()->onDelete('set null'); //quien realizó ajuste
             $table->timestamps();
         });
     }
 
+    /**
+     * Reverse the migrations.
+     */
     public function down(): void
     {
-        Schema::dropIfExists('order_items');
+        Schema::dropIfExists('stock_movements');
     }
 };
